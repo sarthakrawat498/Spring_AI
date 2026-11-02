@@ -1,0 +1,1 @@
+A customer named {customerName} has sent the following message: "{customerMessage}". Please draft a professional and empathetic email response to address their concerns and provide assistance. Respond as if you're writing the email body only. Don't include subject, signature.
