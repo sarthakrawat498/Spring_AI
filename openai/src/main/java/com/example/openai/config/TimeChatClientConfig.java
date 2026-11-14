@@ -27,8 +27,6 @@ public class TimeChatClientConfig {
     public ChatClient chatClient(ChatClient.Builder chatClientBuilder,
                                  ChatMemory chatMemory,
                                  TimeTools timeTools) {
-        Advisor loggerAdvisor = new SimpleLoggerAdvisor();
-        Advisor tokenUsageAdvisor = new TokenUsageAuditAdvisor();
         Advisor memoryAdvisor = MessageChatMemoryAdvisor
                 .builder(chatMemory)
                 .build();
@@ -36,7 +34,7 @@ public class TimeChatClientConfig {
                 .defaultTools(timeTools)
                 .defaultAdvisors
                         (List.of
-                                (loggerAdvisor, memoryAdvisor, tokenUsageAdvisor)
+                                (memoryAdvisor)
                         )
                 .build();
     }

@@ -36,15 +36,13 @@ public class ChatMemoryChatClientConfig {
                                  ChatMemory chatMemory,
                                  RetrievalAugmentationAdvisor retrievalAugmentationAdvisor,
                                  SemanticCacheAdvisor semanticCacheAdvisor) {
-        Advisor loggerAdvisor = new SimpleLoggerAdvisor();
-        Advisor tokenUsageAdvisor = new TokenUsageAuditAdvisor();
         Advisor memoryAdvisor = MessageChatMemoryAdvisor
                 .builder(chatMemory)
                 .build();
         return chatClientBuilder
                 .defaultAdvisors
                         (List.of
-                                (loggerAdvisor, memoryAdvisor, tokenUsageAdvisor, retrievalAugmentationAdvisor, semanticCacheAdvisor)
+                                (memoryAdvisor, retrievalAugmentationAdvisor, semanticCacheAdvisor)
                         )
                 .build();
     }
