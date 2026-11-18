@@ -1,4 +1,4 @@
 package com.sarthak.mcpserverstdio.model;
 
-public record TicketRequest() {
+public record TicketRequest(String issue, String username) {
 }
